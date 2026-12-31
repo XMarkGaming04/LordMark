@@ -71,11 +71,11 @@ function render(){
   if(!g||!g.name||!g.player_id)return;
   const card=document.createElement("article");card.className="game-card";
   const name=document.createElement("div");name.className="game-name";name.textContent=g.name;card.append(name);
-  const user=document.createElement("div");user.className="game-detail";user.innerHTML='<span class="game-symbol" aria-hidden="true">IGN</span>';
+  const user=document.createElement("div");user.className="game-detail";user.innerHTML='<span class="game-symbol" aria-hidden="true">IGN:</span>';
   const username=document.createElement("span");username.className="game-value";username.textContent=g.username||"—";user.append(username);card.append(user);
   const idrow=document.createElement("div");idrow.className="game-detail";idrow.innerHTML='<span class="game-symbol" aria-hidden="true">ID:</span>';
   const idtext=document.createElement("span");idtext.className="game-value";idtext.textContent=g.player_id;idrow.append(idtext);card.append(idrow);
-  const btn=document.createElement("button");btn.type="button";btn.className="copy-id";btn.textContent="▢  Copy ID";
+  const btn=document.createElement("button");btn.type="button";btn.className="copy-id";btn.textContent="Copy ID";
   btn.onclick=async()=>{try{await navigator.clipboard.writeText(String(g.player_id))}catch{const t=document.createElement("textarea");t.value=String(g.player_id);document.body.append(t);t.select();document.execCommand("copy");t.remove()}btn.textContent="✓ Copied";setTimeout(()=>btn.textContent="▢  Copy ID",1500)};
   card.append(btn);gameList.append(card);
  });
